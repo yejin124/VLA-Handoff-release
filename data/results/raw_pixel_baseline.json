@@ -1,0 +1,10 @@
+{
+ "pi0.5 (DROID)": {
+  "n": 510,
+  "raw_pixel_AUROC_degraded": 1.0
+ },
+ "MolmoAct2 (LIBERO)": {
+  "n": 510,
+  "raw_pixel_AUROC_degraded": 1.0
+ }
+}

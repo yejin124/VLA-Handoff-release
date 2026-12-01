@@ -1,0 +1,412 @@
+{
+  "runs": {
+    "n15_gr1": {
+      "frames": 200,
+      "drift_scaling": {
+        "coordinate_sd_max_over_min": 711.5137939453125,
+        "auroc_raw": 0.8858999999999999,
+        "auroc_relative_to_clean_norm": 0.88609375,
+        "auroc_coordinate_standardized": 0.7188062499999999
+      },
+      "nested_selection": {
+        "corruption": {
+          "reported_folds": {
+            "ridge": 0.9949924296958643,
+            "rf": 0.9976120666666667
+          },
+          "selected_on_reported_folds": 0.9976120666666667,
+          "selected_within_training_folds": 0.9976120666666667,
+          "inner_choices": [
+            "rf",
+            "rf",
+            "rf",
+            "rf",
+            "rf"
+          ],
+          "auroc_selected_on_reported_folds": 1.0,
+          "auroc_selected_within_training_folds": 1.0
+        },
+        "spread": {
+          "reported_folds": {
+            "ridge": 0.09009415499041318,
+            "rf": 0.14770278118836566
+          },
+          "selected_on_reported_folds": 0.14770278118836566,
+          "selected_within_training_folds": 0.14770278118836566,
+          "inner_choices": [
+            "rf",
+            "rf",
+            "rf",
+            "rf",
+            "rf"
+          ]
+        },
+        "drift": {
+          "reported_folds": {
+            "ridge": 0.15431302785873413,
+            "rf": 0.1636141447349061
+          },
+          "selected_on_reported_folds": 0.1636141447349061,
+          "selected_within_training_folds": 0.1636141447349061,
+          "inner_choices": [
+            "rf",
+            "rf",
+            "rf",
+            "rf",
+            "rf"
+          ],
+          "auroc_selected_on_reported_folds": 0.74830625,
+          "auroc_selected_within_training_folds": 0.74830625
+        }
+      }
+    },
+    "n15_droid": {
+      "frames": 100,
+      "drift_scaling": {
+        "coordinate_sd_max_over_min": 6.768167972564697,
+        "auroc_raw": 0.636725,
+        "auroc_relative_to_clean_norm": 0.594775,
+        "auroc_coordinate_standardized": 0.648
+      },
+      "nested_selection": {
+        "corruption": {
+          "reported_folds": {
+            "ridge": 0.99791158260867,
+            "rf": 0.9994930666666667
+          },
+          "selected_on_reported_folds": 0.9994930666666667,
+          "selected_within_training_folds": 0.9994930666666667,
+          "inner_choices": [
+            "rf",
+            "rf",
+            "rf",
+            "rf",
+            "rf"
+          ],
+          "auroc_selected_on_reported_folds": 1.0,
+          "auroc_selected_within_training_folds": 1.0
+        },
+        "spread": {
+          "reported_folds": {
+            "ridge": 0.20004002725504877,
+            "rf": 0.22872571307614287
+          },
+          "selected_on_reported_folds": 0.22872571307614287,
+          "selected_within_training_folds": 0.22872571307614287,
+          "inner_choices": [
+            "rf",
+            "rf",
+            "rf",
+            "rf",
+            "rf"
+          ]
+        },
+        "drift": {
+          "reported_folds": {
+            "ridge": 0.1497114896774292,
+            "rf": 0.24573020213102548
+          },
+          "selected_on_reported_folds": 0.24573020213102548,
+          "selected_within_training_folds": 0.24573020213102537,
+          "inner_choices": [
+            "rf",
+            "rf",
+            "rf",
+            "rf",
+            "rf"
+          ],
+          "auroc_selected_on_reported_folds": 0.7046750000000002,
+          "auroc_selected_within_training_folds": 0.7046750000000002
+        }
+      }
+    },
+    "n17": {
+      "frames": 100,
+      "drift_scaling": {
+        "coordinate_sd_max_over_min": 13.236308097839355,
+        "auroc_raw": 0.6876249999999999,
+        "auroc_relative_to_clean_norm": 0.6651499999999999,
+        "auroc_coordinate_standardized": 0.6786249999999999
+      },
+      "nested_selection": {
+        "corruption": {
+          "reported_folds": {
+            "ridge": 0.9973036613594024,
+            "rf": 0.9999824444444444
+          },
+          "selected_on_reported_folds": 0.9999824444444444,
+          "selected_within_training_folds": 0.9999824444444444,
+          "inner_choices": [
+            "rf",
+            "rf",
+            "rf",
+            "rf",
+            "rf"
+          ],
+          "auroc_selected_on_reported_folds": 1.0,
+          "auroc_selected_within_training_folds": 1.0
+        },
+        "spread": {
+          "reported_folds": {
+            "ridge": 0.2576917283793163,
+            "rf": 0.28530663250320487
+          },
+          "selected_on_reported_folds": 0.28530663250320487,
+          "selected_within_training_folds": 0.2876918778692348,
+          "inner_choices": [
+            "rf",
+            "rf",
+            "ridge",
+            "rf",
+            "rf"
+          ]
+        },
+        "drift": {
+          "reported_folds": {
+            "ridge": 0.5885220766067505,
+            "rf": 0.5968080552539399
+          },
+          "selected_on_reported_folds": 0.5968080552539399,
+          "selected_within_training_folds": 0.5968080552539399,
+          "inner_choices": [
+            "rf",
+            "rf",
+            "rf",
+            "rf",
+            "rf"
+          ],
+          "auroc_selected_on_reported_folds": 0.8125749999999999,
+          "auroc_selected_within_training_folds": 0.8125749999999999
+        }
+      }
+    },
+    "molmoact": {
+      "frames": 102,
+      "drift_scaling": {
+        "coordinate_sd_max_over_min": 21.747150421142578,
+        "auroc_raw": 0.755670895809304,
+        "auroc_relative_to_clean_norm": 0.7554786620530566,
+        "auroc_coordinate_standardized": 0.761966551326413
+      },
+      "nested_selection": {
+        "corruption": {
+          "reported_folds": {
+            "ridge": 0.9838000998249073,
+            "rf": 0.9825394712207463
+          },
+          "selected_on_reported_folds": 0.9838000998249073,
+          "selected_within_training_folds": 0.9838000998249073,
+          "inner_choices": [
+            "ridge",
+            "ridge",
+            "ridge",
+            "ridge",
+            "ridge"
+          ],
+          "auroc_selected_on_reported_folds": 1.0,
+          "auroc_selected_within_training_folds": 1.0
+        },
+        "spread": {
+          "reported_folds": {
+            "ridge": 0.117745334101505,
+            "rf": 0.039523374333919725
+          },
+          "selected_on_reported_folds": 0.117745334101505,
+          "selected_within_training_folds": 0.117745334101505,
+          "inner_choices": [
+            "ridge",
+            "ridge",
+            "ridge",
+            "ridge",
+            "ridge"
+          ]
+        },
+        "drift": {
+          "reported_folds": {
+            "ridge": 0.16243243217468262,
+            "rf": 0.24580735752118876
+          },
+          "selected_on_reported_folds": 0.24580735752118876,
+          "selected_within_training_folds": 0.2119061665453701,
+          "inner_choices": [
+            "rf",
+            "rf",
+            "ridge",
+            "rf",
+            "rf"
+          ],
+          "auroc_selected_on_reported_folds": 0.7650422914263745,
+          "auroc_selected_within_training_folds": 0.7564878892733564
+        }
+      }
+    },
+    "pi0": {
+      "frames": 102,
+      "drift_scaling": {
+        "coordinate_sd_max_over_min": 4.031562805175781,
+        "auroc_raw": 0.5538494809688581,
+        "auroc_relative_to_clean_norm": 0.5480584390618992,
+        "auroc_coordinate_standardized": 0.6825499807766244
+      },
+      "nested_selection": {
+        "corruption": {
+          "reported_folds": {
+            "ridge": 0.985933153983553,
+            "rf": 0.9794666091090914
+          },
+          "selected_on_reported_folds": 0.985933153983553,
+          "selected_within_training_folds": 0.985933153983553,
+          "inner_choices": [
+            "ridge",
+            "ridge",
+            "ridge",
+            "ridge",
+            "ridge"
+          ],
+          "auroc_selected_on_reported_folds": 1.0,
+          "auroc_selected_within_training_folds": 1.0
+        },
+        "spread": {
+          "reported_folds": {
+            "ridge": 0.41122755424929336,
+            "rf": 0.3910074085770947
+          },
+          "selected_on_reported_folds": 0.41122755424929336,
+          "selected_within_training_folds": 0.41122755424929336,
+          "inner_choices": [
+            "ridge",
+            "ridge",
+            "ridge",
+            "ridge",
+            "ridge"
+          ]
+        },
+        "drift": {
+          "reported_folds": {
+            "ridge": 0.2833133935928345,
+            "rf": 0.25943213255053466
+          },
+          "selected_on_reported_folds": 0.2833133935928345,
+          "selected_within_training_folds": 0.2779323154897253,
+          "inner_choices": [
+            "ridge",
+            "ridge",
+            "rf",
+            "ridge",
+            "ridge"
+          ],
+          "auroc_selected_on_reported_folds": 0.7447135717031911,
+          "auroc_selected_within_training_folds": 0.7476691657054979
+        }
+      }
+    }
+  },
+  "seeded_subsets": {
+    "molmoact": {
+      "frames": 51,
+      "coordinates": 70,
+      "clean_sd_max_over_min": 170.20133191624257,
+      "raw": {
+        "level_means": [
+          0.00456298897018394,
+          0.008862763322440043,
+          0.013104198783098313,
+          0.01287947421802066,
+          0.01905669971058344
+        ],
+        "strictly_increasing": false,
+        "rise_over_clean_sd": 3.139115037423166
+      },
+      "divided_by_clean_sd": {
+        "level_means": [
+          1.0,
+          16.59677787482875,
+          25.11070288452187,
+          15.003830909677637,
+          28.602120267568125
+        ],
+        "strictly_increasing": false,
+        "rise_over_clean_sd": 45.77325588568531
+      },
+      "divided_by_clean_magnitude": {
+        "level_means": [
+          0.031348611726133416,
+          0.046424927125848905,
+          0.06681244302504483,
+          0.07410507664402999,
+          0.08921426576835673
+        ],
+        "strictly_increasing": true,
+        "rise_over_clean_sd": 3.0269907286095203
+      },
+      "u2_by_draw_budget": {
+        "8": [
+          0.7605728565936178,
+          0.7818146866589774,
+          0.7616301422529796,
+          0.7649942329873125
+        ],
+        "16": [
+          0.8118031526336026,
+          0.786332179930796
+        ],
+        "32": [
+          0.8207420222991159
+        ]
+      }
+    },
+    "n17": {
+      "frames": 20,
+      "coordinates": 680,
+      "clean_sd_max_over_min": 22.29740788849342,
+      "raw": {
+        "level_means": [
+          0.08116972371759427,
+          0.1003275306363534,
+          0.09136507602406897,
+          0.09224193313186804,
+          0.09081870190765762
+        ],
+        "strictly_increasing": false,
+        "rise_over_clean_sd": 0.5675873442371453
+      },
+      "divided_by_clean_sd": {
+        "level_means": [
+          1.0,
+          1.2480647471031907,
+          1.1639337285443827,
+          1.171523162342831,
+          1.142518978569893
+        ],
+        "strictly_increasing": false,
+        "rise_over_clean_sd": 0.6861660275768803
+      },
+      "divided_by_clean_magnitude": {
+        "level_means": [
+          0.23890232492617716,
+          0.29424074598338856,
+          0.2686217653744366,
+          0.27663405226222304,
+          0.2666345050217747
+        ],
+        "strictly_increasing": false,
+        "rise_over_clean_sd": 0.4811026310069707
+      },
+      "u2_by_draw_budget": {
+        "8": [
+          0.55375,
+          0.665,
+          0.7056250000000001,
+          0.63875
+        ],
+        "16": [
+          0.641875,
+          0.7268749999999999
+        ],
+        "32": [
+          0.6756249999999999
+        ]
+      }
+    }
+  }
+}

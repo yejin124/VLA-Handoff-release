@@ -1,0 +1,142 @@
+{
+  "checks": {
+    "n15_gr1_XL": {
+      "records": 1000,
+      "frames": 200,
+      "action_dimension": 416,
+      "level_means": [
+        0.043320341129899236,
+        0.04574904745817521,
+        0.05645403328296538,
+        0.07096825998050861,
+        0.07720143583745288
+      ],
+      "U1_strict_monotone": true,
+      "U1_rise_over_clean_sample_SD": 0.7849638814327189,
+      "U2_AUROC": 0.8858999999999999,
+      "independent_frame_bootstrap_95CI": [
+        0.856506852513747,
+        0.9129084256485286
+      ],
+      "bootstrap_replicates": 10000
+    },
+    "n15_droid_XL": {
+      "records": 500,
+      "frames": 100,
+      "action_dimension": 112,
+      "level_means": [
+        0.0470702428296976,
+        0.05220000080136813,
+        0.05299154551198048,
+        0.05156527720738101,
+        0.05385083208823848
+      ],
+      "U1_strict_monotone": false,
+      "U1_rise_over_clean_sample_SD": 0.21412906775532575,
+      "U2_AUROC": 0.636725,
+      "independent_frame_bootstrap_95CI": [
+        0.5828301551713648,
+        0.6896207436316746
+      ],
+      "bootstrap_replicates": 10000
+    },
+    "n17_XL": {
+      "records": 500,
+      "frames": 100,
+      "action_dimension": 680,
+      "level_means": [
+        0.07455774210393429,
+        0.09120778895914555,
+        0.08840475730597973,
+        0.08549231007695197,
+        0.08308265246450901
+      ],
+      "U1_strict_monotone": false,
+      "U1_rise_over_clean_sample_SD": 0.4952311895132259,
+      "U2_AUROC": 0.6876249999999999,
+      "independent_frame_bootstrap_95CI": [
+        0.6329807518796993,
+        0.7394588533879438
+      ],
+      "bootstrap_replicates": 10000
+    },
+    "molmoact_XL": {
+      "records": 510,
+      "frames": 102,
+      "action_dimension": 70,
+      "level_means": [
+        0.005491827232260988,
+        0.007924770467284629,
+        0.010673946946375436,
+        0.010623079991680296,
+        0.015404626880041962
+      ],
+      "U1_strict_monotone": false,
+      "U1_rise_over_clean_sample_SD": 1.0021202294567273,
+      "U2_AUROC": 0.755670895809304,
+      "independent_frame_bootstrap_95CI": [
+        0.6975455291834602,
+        0.8114261053628946
+      ],
+      "bootstrap_replicates": 10000
+    },
+    "pi0_XL": {
+      "records": 510,
+      "frames": 102,
+      "action_dimension": 480,
+      "level_means": [
+        0.12620057399366416,
+        0.12547932594430214,
+        0.12488300689295226,
+        0.12406287196220137,
+        0.1250836535849992
+      ],
+      "U1_strict_monotone": false,
+      "U1_rise_over_clean_sample_SD": -0.1935874034671567,
+      "U2_AUROC": 0.5538494809688581,
+      "independent_frame_bootstrap_95CI": [
+        0.48578834321933567,
+        0.6208787392167786
+      ],
+      "bootstrap_replicates": 10000
+    }
+  },
+  "seeded_sample_recomputation": {
+    "molmoact": {
+      "records": 255,
+      "equation_1_matches": true,
+      "split_half_correlations": {
+        "4": 0.9167374968528748,
+        "8": 0.9101493954658508,
+        "16": 0.9684547781944275
+      }
+    },
+    "n17": {
+      "records": 100,
+      "equation_1_matches": true,
+      "split_half_correlations": {
+        "4": 0.43916258215904236,
+        "8": 0.6190619468688965,
+        "16": 0.7721247673034668
+      }
+    }
+  },
+  "closed_loop": {
+    "episodes": 300,
+    "failures": 124,
+    "success_by_level": {
+      "0.0": 0.98,
+      "0.5": 0.78,
+      "1.0": 0.0
+    },
+    "AUROC_at_half": 0.8735431235431236,
+    "pooled_AUROC": 0.9868951612903225,
+    "Mann_Whitney_one_sided_p": 4.922858054054032e-08,
+    "spread_length_rho": 0.7704286614476963
+  },
+  "earlier_n15_droid_repeatability": {
+    "pearson_r": 0.863,
+    "source_frames": 40,
+    "draws_per_set": 8
+  }
+}

@@ -1,0 +1,41 @@
+{
+ "n_permutations": 200,
+ "null": "each frame's five-level label block moved intact to another frame",
+ "cv": "leave-one-episode-out, best of Ridge / random forest, PCA-30 fit inside folds",
+ "unc_probe_n15_gr1_XL": {
+  "n": 1000,
+  "frames": 200,
+  "episodes": 5,
+  "episodeCV_selfunc": -0.0378,
+  "episodeCV_content": 0.9924,
+  "frameCV_selfunc": 0.1596,
+  "null_mean": -0.0245,
+  "null_p95": 0.0337,
+  "null_max": 0.0615,
+  "p_value": 0.6667
+ },
+ "unc_probe_molmoact_XL": {
+  "n": 510,
+  "frames": 102,
+  "episodes": 3,
+  "episodeCV_selfunc": 0.0334,
+  "episodeCV_content": 0.9598,
+  "frameCV_selfunc": 0.1175,
+  "null_mean": 0.0054,
+  "null_p95": 0.0432,
+  "null_max": 0.0711,
+  "p_value": 0.1493
+ },
+ "unc_probe_pi0_XL": {
+  "n": 510,
+  "frames": 102,
+  "episodes": 3,
+  "episodeCV_selfunc": -0.0042,
+  "episodeCV_content": 0.7386,
+  "frameCV_selfunc": 0.4113,
+  "null_mean": -0.0542,
+  "null_p95": 0.0041,
+  "null_max": 0.017,
+  "p_value": 0.0995
+ }
+}

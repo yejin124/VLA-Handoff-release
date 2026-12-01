@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying study when referring to these artifacts."
+title: "Decodable Degradation, Undependable Action Spread: Probing the System-2-to-System-1 Handoff in Dual-System VLA Models"
+authors:
+  - family-names: Jo
+    given-names: Yejin
+  - family-names: Jang
+    given-names: Minsu
+repository-code: https://github.com/yejin124/VLA-Handoff-release
+type: software

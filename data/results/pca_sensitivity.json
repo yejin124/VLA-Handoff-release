@@ -1,0 +1,102 @@
+{
+  "unc_probe_n15_gr1_XL": {
+    "dim": 2048,
+    "n": 1000,
+    "30": {
+      "content": 0.9951,
+      "self_unc": 0.0581
+    },
+    "100": {
+      "content": 0.9977,
+      "self_unc": 0.1052
+    },
+    "300": {
+      "content": 0.9983,
+      "self_unc": 0.0475
+    },
+    "full": {
+      "content": 0.9985,
+      "self_unc": -0.1092
+    }
+  },
+  "unc_probe_n15_droid_XL": {
+    "dim": 2048,
+    "n": 500,
+    "30": {
+      "content": 0.998,
+      "self_unc": 0.1896
+    },
+    "100": {
+      "content": 0.9988,
+      "self_unc": 0.1552
+    },
+    "300": {
+      "content": 0.9991,
+      "self_unc": -0.104
+    },
+    "full": {
+      "content": 0.9991,
+      "self_unc": -0.166
+    }
+  },
+  "unc_probe_n17_XL": {
+    "dim": 2048,
+    "n": 500,
+    "30": {
+      "content": 0.9973,
+      "self_unc": 0.2674
+    },
+    "100": {
+      "content": 0.998,
+      "self_unc": 0.2844
+    },
+    "300": {
+      "content": 0.9985,
+      "self_unc": 0.1734
+    },
+    "full": {
+      "content": 0.9987,
+      "self_unc": 0.1768
+    }
+  },
+  "unc_probe_molmoact_XL": {
+    "dim": 73728,
+    "n": 510,
+    "30": {
+      "content": 0.9844,
+      "self_unc": 0.1173
+    },
+    "100": {
+      "content": 0.9935,
+      "self_unc": 0.1141
+    },
+    "300": {
+      "content": 0.9952,
+      "self_unc": 0.029
+    },
+    "full": {
+      "content": 0.9954,
+      "self_unc": -0.1031
+    }
+  },
+  "unc_probe_pi0_XL": {
+    "dim": 9216,
+    "n": 510,
+    "30": {
+      "content": 0.9856,
+      "self_unc": 0.4188
+    },
+    "100": {
+      "content": 0.9938,
+      "self_unc": 0.3506
+    },
+    "300": {
+      "content": 0.995,
+      "self_unc": 0.1718
+    },
+    "full": {
+      "content": 0.995,
+      "self_unc": 0.0558
+    }
+  }
+}

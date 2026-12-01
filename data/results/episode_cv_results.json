@@ -1,0 +1,34 @@
+{
+ "unc_probe_molmoact_XL": {
+  "n": 510,
+  "episodes": [
+   "0",
+   "1",
+   "2"
+  ],
+  "content": {
+   "frameCV": 0.984,
+   "episodeCV": 0.96
+  },
+  "selfunc": {
+   "frameCV": 0.116,
+   "episodeCV": 0.033
+  }
+ },
+ "unc_probe_pi0_XL": {
+  "n": 510,
+  "episodes": [
+   "0",
+   "1",
+   "2"
+  ],
+  "content": {
+   "frameCV": 0.986,
+   "episodeCV": 0.742
+  },
+  "selfunc": {
+   "frameCV": 0.419,
+   "episodeCV": -0.004
+  }
+ }
+}

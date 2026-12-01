@@ -1,0 +1,21 @@
+{
+ "records": [
+  {
+   "record_index": 0,
+   "id": "f0_c0.0",
+   "bit_identical": true
+  },
+  {
+   "record_index": 132,
+   "id": "f26_c0.5",
+   "bit_identical": true
+  },
+  {
+   "record_index": 499,
+   "id": "f99_c1.0",
+   "bit_identical": true
+  }
+ ],
+ "all_bit_identical": true,
+ "gpu": "NVIDIA H200 NVL"
+}

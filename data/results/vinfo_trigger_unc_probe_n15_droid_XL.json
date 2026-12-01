@@ -1,0 +1,21 @@
+{
+ "n": 500,
+ "vinfo_nats": {
+  "content_R2": 0.999,
+  "self_unc_R2": 0.201
+ },
+ "trigger_degraded": {
+  "auroc_spread": 0.561,
+  "auroc_estimator": 1.0,
+  "tpr@0.1fpr_spread": 0.12,
+  "tpr@0.1fpr_estimator": 1.0
+ },
+ "trigger_higherror": {
+  "drift_probe_R2": 0.25,
+  "auroc_spread": 0.637,
+  "auroc_estimator": 0.7,
+  "tpr@0.1fpr_spread": 0.14,
+  "tpr@0.1fpr_estimator": 0.35,
+  "corr_spread_drift": 0.16
+ }
+}
