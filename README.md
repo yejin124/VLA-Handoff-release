@@ -23,6 +23,20 @@ python code/analysis/exp_raw_pixel_baseline.py
 python code/figures/plot_probing_figures.py
 ```
 
-These commands reproduce Table 2 and the Fig. S4 curves, refit the image-statistics baseline, and render Figs. 3, S1, and S2.
+These commands reproduce Table 2 and the Fig. S4 curves, refit the image-statistics baseline, and render Figs. 3, S1, and S2. Each takes a few seconds. The [reproduction guide](docs/REPRODUCING.md) gives the command for every table, the probe refits that take minutes, and how closely each recomputed value matches the paper.
+
+## Contents
+
+| Path | Contents |
+| --- | --- |
+| `code/analysis/` | One script per table or check. `folds.py` fixes the cross-validation folds, and `check_reproduction.py` compares recomputed outputs with the references |
+| `code/figures/` | Generators for Figs. 3, S1, and S2 |
+| `data/features/` | Five runs with per-record handoff vectors, mean action chunks, and the fold assignment of the reported tables |
+| `data/seeded_samples/` | 32 seeded action draws per input for 255 MolmoAct2 and 100 GR00T N1.7 records |
+| `data/closed_loop/` | Summaries of 300 MolmoAct2 episodes |
+| `data/pixel_statistics/` | Grayscale statistics for the image baseline |
+| `data/results/` | Reference values behind the tables and figures |
+
+Feature extraction and simulator rollouts need the model weights and a GPU. Those scripts are outside this CPU artifact.
 
 [Reproduction guide](docs/REPRODUCING.md) · [Data provenance](docs/DATA_SOURCES.md) · [Citation](CITATION.cff)

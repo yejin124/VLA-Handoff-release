@@ -1,9 +1,11 @@
 """Reliability and monotonicity statistics from the seeded J=32 re-runs (numpy/scipy only).
 
-Reads <dir>/records*.jsonl and <dir>/samples/<id>.npy (float32 [32, D]) written by
-reliability_seeded_{molmoact,n17}.py and writes a separate recomputed JSON. Protocol (fixed before the runs):
+Reads <dir>/records.jsonl and <dir>/samples/<id>.npy (float32 [32, D]) and writes
+reliability_seeded_<run>.json to the output directory. The reference copy is
+<dir>/analysis.json. "July" and the july_ record fields refer to the stored main run
+(J=8, unseeded), whose records are in data/features/. Protocol (fixed before the runs):
 
-  action std = population std over the J samples, mean over action dims (the July definition).
+  action std = population std over the J samples, mean over action dims (Eq. 1; the main-run definition).
   1. Split-half reliability: Pearson r of action std between disjoint halves of the first J samples,
      J=8 (4 vs 4), J=16 (8 vs 8), J=32 (16 vs 16); Spearman-Brown projection 2r/(1+r) to the full J;
      overall and within each corruption level.
@@ -18,8 +20,8 @@ reliability_seeded_{molmoact,n17}.py and writes a separate recomputed JSON. Prot
 Bootstrap: 10,000 resamples of frames (a frame's five levels stay together), fixed seed, percentile
 95% CIs; where there is more than one episode, a second bootstrap resamples whole episodes.
 
-Run: python analyze_reliability_seeded.py ../../data/seeded_samples/reliability_seeded_molmoact [more dirs]
-     python analyze_reliability_seeded.py --selftest
+Run: python code/analysis/analyze_reliability_seeded.py data/seeded_samples/reliability_seeded_*
+     python code/analysis/analyze_reliability_seeded.py --selftest
 """
 import sys, os, json, glob
 from pathlib import Path
@@ -136,7 +138,7 @@ def load(d):
                  "relL2_max": float(rel.max()), "relL2_median": float(np.median(rel)),
                  "by_level": [{"corrupt": c, "cos_min": float(cos[cl == c].min()), "maxabs_max": float(mx[cl == c].max()),
                                "relL2_max": float(rel[cl == c].max())} for c in levels],
-                 "phi_identical_across_J_calls": bool(all(r.get("phi_same_across_J", True) for r in R))},
+                 "phi_identical_across_J_calls": bool(all(r["phi_same_across_J"] for r in R))},
              "float16_storage_effect": {"note": "relative change of per-record action std (J=32) if samples had been stored as float16",
                                         "max_rel": float(np.abs(s16 / s32 - 1).max()), "median_rel": float(np.median(np.abs(s16 / s32 - 1)))}}
     rp = os.path.join(d, "repro_check.json")
@@ -198,6 +200,8 @@ def selftest():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--selftest"]:
         selftest(); sys.exit(0)
+    if not sys.argv[1:]:
+        sys.exit("usage: python code/analysis/analyze_reliability_seeded.py data/seeded_samples/reliability_seeded_*")
     for d in sys.argv[1:]:
         X, july, episode, extra = load(d)
         res = analyze(X, july, episode, extra)

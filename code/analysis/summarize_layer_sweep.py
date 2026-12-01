@@ -8,6 +8,8 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
+from output import result_directory
+
 ROOT = Path(__file__).resolve().parents[2]
 SCORES = ROOT / "data/results/layer_sweeps"
 RUNS = (("n15", "N1.5 (gr1)"), ("n17", "N1.7 (DROID)"))
@@ -26,8 +28,8 @@ def rounded(value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "paper/build/recomputed")
-    output = parser.parse_args().output_dir
+    parser.add_argument("--output-dir", type=Path, help="default: the shared output directory")
+    output = parser.parse_args().output_dir or result_directory()
     output.mkdir(parents=True, exist_ok=True)
     figure, axes = plt.subplots(2, 2, figsize=(7.2, 5.0), sharey=True)
     with (output / "table2_layer_sweep.csv").open("w", newline="") as stream:

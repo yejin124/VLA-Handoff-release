@@ -29,7 +29,8 @@ def fig10():
     # A constant observed rate at c=1 does not justify a zero-width population CI.
     ax.errorbar([0, 1], srs[:2], yerr=[srs[:2]-los[:2], his[:2]-srs[:2]],
                 fmt="none", elinewidth=.8, capsize=2, color=INK)
-    print("Closed-loop task intervals:", list(zip(cs, srs, los, his)))
+    for c, rate, low, high in zip(cs[:2], srs[:2], los[:2], his[:2]):
+        print(f"c={c}: task success {rate:.2f}, interval [{low:.2f}, {high:.2f}]")
     for i, v in enumerate(srs):
         if v > 0.15:
             ax.text(i, v - 0.03, f"{v:.2f}", ha="center", va="top", fontsize=7.5,
@@ -48,7 +49,7 @@ def fig10():
     g_clean = np.mean([x["spread_mean"] for x in by(c=0.0)])
     g_ontask = np.mean([x["spread_mean"] for x in by(c=0.5) if x["success"]])
     g_div05 = np.mean([x["spread_mean"] for x in by(c=0.5) if not x["success"]])
-    g_div10 = np.mean([x["spread_mean"] for x in by(c=1.0)])
+    g_div10 = np.mean([x["spread_mean"] for x in by(c=1.0) if not x["success"]])
     vals = [g_clean, g_ontask, g_div05, g_div10]
     cols = [BLUE, BLUE, ORANGE, ORANGE]
     ax.bar([0, 1, 2, 3], vals, 0.62, color=cols)

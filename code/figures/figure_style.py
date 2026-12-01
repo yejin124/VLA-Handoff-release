@@ -29,9 +29,7 @@ plt.rcParams.update({
     "xtick.labelcolor": "black", "ytick.labelcolor": "black",
     "legend.frameon": False,
 })
-BLUE, ORANGE, GREEN = "#2166ac", "#d6604d", "#1a9850"
-LIGHT_ORANGE = "#f4a582"
-INK, MUTED = "#222222", "#777777"
+BLUE, ORANGE, INK = "#2166ac", "#d6604d", "#222222"
 
 
 def polish(ax, grid_axis="y"):

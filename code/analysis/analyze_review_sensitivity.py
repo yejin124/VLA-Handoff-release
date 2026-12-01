@@ -1,6 +1,6 @@
-"""Post hoc spread and clean-handoff checks using stored XL records only.
+"""Post hoc spread and clean-handoff checks using stored records only.
 
-Run: python code/analysis/analyze_review_sensitivity.py > data/results/review_sensitivity.json
+Usage: python code/analysis/analyze_review_sensitivity.py
 """
 import json
 from pathlib import Path
@@ -10,7 +10,9 @@ from scipy.stats import rankdata
 from sklearn.covariance import LedoitWolf
 from sklearn.decomposition import PCA
 from sklearn.metrics import roc_auc_score
-from sklearn.model_selection import GroupKFold
+
+from folds import stable_folds
+from output import result_directory
 
 
 DATA = Path(__file__).resolve().parents[2] / "data"
@@ -31,10 +33,13 @@ def slope_and_monotonicity(spread: np.ndarray, indices: np.ndarray) -> dict:
     slopes = spread @ centered / (centered @ centered)
     boot_means = spread[indices].mean(axis=1)
     boot_slope = slopes[indices].mean(axis=1) / spread[indices, 0].std(axis=1, ddof=1)
+    boot_steps = np.diff(boot_means, axis=1)
     return {
         "slope_per_clean_sd": float(slopes.mean() / spread[:, 0].std(ddof=1)),
         "slope_ci": interval(boot_slope),
-        "strict_monotone_fraction": float(np.mean(np.all(np.diff(boot_means, axis=1) > 0, axis=1))),
+        "strict_monotone_fraction": float(np.mean(np.all(boot_steps > 0, axis=1))),
+        "adjacent_differences": np.diff(spread.mean(axis=0)).tolist(),
+        "adjacent_differences_ci": np.percentile(boot_steps, [2.5, 97.5], axis=0).T.tolist(),
     }
 
 
@@ -60,7 +65,7 @@ def clean_handoff_distance(features: np.ndarray) -> np.ndarray:
     """Clean-only training, with all variants of each test frame held out."""
     n, levels, dimension = features.shape
     distances = np.empty((n, levels))
-    for train, test in GroupKFold(5).split(np.arange(n), groups=np.arange(n)):
+    for train, test in stable_folds(np.arange(n)).split():
         clean = features[train, 0]
         pca = PCA(30, svd_solver="randomized", random_state=0).fit(clean)
         model = LedoitWolf().fit(pca.transform(clean))
@@ -110,5 +115,8 @@ def analyze_run(run: str) -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps({"bootstrap_resamples": BOOTSTRAPS, "seed": SEED,
-                      "runs": {run: analyze_run(run) for run in RUNS}}, indent=2))
+    result = {"bootstrap_resamples": BOOTSTRAPS, "seed": SEED,
+              "runs": {run: analyze_run(run) for run in RUNS}}
+    path = result_directory() / "review_sensitivity.json"
+    path.write_text(json.dumps(result, indent=2) + "\n")
+    print("saved", path)

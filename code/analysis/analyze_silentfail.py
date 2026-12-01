@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import mannwhitneyu, spearmanr
+from scipy.stats import binomtest, mannwhitneyu, spearmanr
 from sklearn.metrics import roc_auc_score
 
 
@@ -19,6 +19,9 @@ def summarize(records: list[dict]) -> dict:
     succeeded = [row["spread_mean"] for row in moderate if row["success"]]
     spread = [row["spread_mean"] for row in records]
     lengths = [row["steps"] for row in records]
+    tasks = sorted({row["task"] for row in moderate})
+    severe = by_level[1.0]
+    wilson = binomtest(sum(row["success"] for row in severe), len(severe)).proportion_ci(method="wilson")
     return {
         "episodes": len(records),
         "failures": sum(not row["success"] for row in records),
@@ -30,6 +33,12 @@ def summarize(records: list[dict]) -> dict:
         "pooled_AUROC": roc_auc_score([not row["success"] for row in records], spread),
         "Mann_Whitney_one_sided_p": float(mannwhitneyu(failed, succeeded, alternative="greater").pvalue),
         "spread_length_rho": float(spearmanr(lengths, spread).statistic),
+        "spread_length_rho_at_half": float(spearmanr([row["steps"] for row in moderate],
+                                                     [row["spread_mean"] for row in moderate]).statistic),
+        "failure_step_counts": sorted({row["steps"] for row in records if not row["success"]}),
+        "successes_per_task_at_half": sorted(sum(row["success"] for row in moderate if row["task"] == task)
+                                             for task in tasks),
+        "Wilson_95_success_at_one": [float(wilson.low), float(wilson.high)],
     }
 
 

@@ -1,20 +1,21 @@
-"""Permutation null for the episode-held-out self-uncertainty probe (usability test U3).
+"""Episode-held-out spread readout and its permutation reference (check U3).
 
-analyze_episode_cv.py reports the leave-one-episode-out R^2 of the self-uncertainty
-(action std) probe for the multi-episode runs, but no chance level for it. This
-script adds one, using the same null as the frame-level rigor table: each source
-frame's five-level label block is moved intact to another frame, which keeps the
-dependence of the spread on corruption level and breaks the frame-to-label
-correspondence. The probe (best of Ridge / random forest on a PCA-30 front end fit
-inside each training fold) is then scored by leave-one-episode-out CV, exactly as
-for the observed labels.
+Each multi-episode run is scored by leave-one-episode-out cross-validation with
+the better of Ridge and a random forest on a PCA-30 front end fitted inside each
+training fold. For the reference, each source frame's five-level label block is
+moved intact to another frame, which keeps the dependence of spread on corruption
+level and breaks the frame-to-label correspondence. Permuted labels are scored
+the same way as the observed ones.
 
-N1.5-gr1 records store frame indices only. Its frames are linspace-sampled over the whole
-GR-1 demonstration set (demo_data/robot_sim.PickNPlace in Isaac-GR00T, n1.5-release), so
-episode membership is recovered from that dataset's published episode lengths.
+N1.5-gr1 records store frame indices only. Its frames are evenly spaced over the
+concatenated GR-1 demonstration set (demo_data/robot_sim.PickNPlace in Isaac-GR00T,
+n1.5-release), so episode membership is recovered from that dataset's published
+episode lengths.
 
-Stored features only, no model runs. Writes ../../data/results/episode_cv_null.json.
-Run: env -u LD_LIBRARY_PATH python analyze_episode_cv_null.py [n_permutations]
+The frame-grouped score of the same probes uses the stable folds in folds.py.
+Output keys: selfunc = sampling spread, content = corruption level.
+
+Usage: python code/analysis/analyze_episode_cv_null.py [n_permutations]
 """
 
 from output import result_directory
@@ -25,8 +26,10 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from sklearn.decomposition import PCA
-from sklearn.model_selection import LeaveOneGroupOut, GroupKFold, cross_val_predict
+from sklearn.model_selection import LeaveOneGroupOut, cross_val_predict
 from sklearn.metrics import r2_score
+
+from folds import stable_folds
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "..", "data")
@@ -48,7 +51,7 @@ def load(d):
 def fold_features(X, eps, npc=30):
     """Scaler + PCA fit on each training fold, applied to its held-out episode. These depend on
     X only, so they are computed once and reused for the observed labels and every permutation
-    (identical to refitting the whole pipeline each time, and far cheaper)."""
+    (the same as refitting the whole pipeline each time up to floating-point error, and far cheaper)."""
     folds = []
     for tr, te in LeaveOneGroupOut().split(X, groups=eps):
         front = make_pipeline(StandardScaler(), PCA(n_components=npc, random_state=42)).fit(X[tr])
@@ -82,7 +85,8 @@ for d in ["unc_probe_n15_gr1_XL", "unc_probe_molmoact_XL", "unc_probe_pi0_XL"]:
     obs = episode_r2(folds, y)
     # same probes under frame-grouped validation, so the split is the only difference
     frame_r2 = max(float(r2_score(y, cross_val_predict(
-        make_pipeline(StandardScaler(), PCA(n_components=30, random_state=42), m), X, y, groups=np.array([x["frame_idx"] for x in r]), cv=GroupKFold(5))))   # grouping of analyze_episode_cv.py
+        make_pipeline(StandardScaler(), PCA(n_components=30, random_state=42), m), X, y,
+        cv=stable_folds([x["frame_idx"] for x in r]))))
         for m in (Ridge(alpha=10.0), RandomForestRegressor(200, random_state=42, n_jobs=8)))
     rng = np.random.RandomState(0)
     null = []

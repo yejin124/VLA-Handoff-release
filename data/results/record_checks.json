@@ -132,7 +132,27 @@
     "AUROC_at_half": 0.8735431235431236,
     "pooled_AUROC": 0.9868951612903225,
     "Mann_Whitney_one_sided_p": 4.922858054054032e-08,
-    "spread_length_rho": 0.7704286614476963
+    "spread_length_rho": 0.7704286614476963,
+    "spread_length_rho_at_half": 0.4725817872917286,
+    "failure_step_counts": [
+      280
+    ],
+    "successes_per_task_at_half": [
+      1,
+      6,
+      7,
+      8,
+      8,
+      9,
+      9,
+      10,
+      10,
+      10
+    ],
+    "Wilson_95_success_at_one": [
+      0.0,
+      0.03699349820698568
+    ]
   },
   "earlier_n15_droid_repeatability": {
     "pearson_r": 0.863,

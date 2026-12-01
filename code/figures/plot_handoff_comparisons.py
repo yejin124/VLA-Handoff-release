@@ -1,4 +1,4 @@
-"""Comparison figures from stored first-submission measurements (no inference)."""
+"""Comparison figures from stored measurements (no inference)."""
 import json
 from pathlib import Path
 
@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.ticker import MaxNLocator
 
-from figure_style import FEATURES, RESULTS, FULL_W, BLUE, ORANGE, INK, MUTED, polish, save
+from figure_style import FEATURES, RESULTS, FULL_W, BLUE, ORANGE, INK, polish, save
 
 
 def read_json(name):
@@ -15,23 +15,23 @@ def read_json(name):
 
 
 RUNS = [
-    ("N1.5\ngr1", "n15_gr1_XL", "N1.5_frozen_gr1"),
-    ("N1.5\nDROID", "n15_droid_XL", "N1.5_frozen_droid"),
-    ("N1.7\nDROID", "n17_XL", "N1.7_tunable_droid"),
-    ("MolmoAct2\nLIBERO", "molmoact_XL", "MolmoAct2_LIBERO"),
-    ("$\\pi_{0.5}$\nDROID", "pi0_XL", "pi0.5_DROID"),
+    ("N1.5\ngr1", "n15_gr1_XL"),
+    ("N1.5\nDROID", "n15_droid_XL"),
+    ("N1.7\nDROID", "n17_XL"),
+    ("MolmoAct2\nLIBERO", "molmoact_XL"),
+    ("$\\pi_{0.5}$\nDROID", "pi0_XL"),
 ]
 
 
 def fig5():
     """Separate validation scopes; plot the signed episode scores literally."""
-    rig = read_json("rigor_summary.json")["action_std"]
+    rig = read_json("rigor_summary.json")
     epi = read_json("episode_cv_null.json")
     content = [read_json(f"vinfo_trigger_unc_probe_{key}.json")["vinfo_nats"]["content_R2"]
-               for _, key, _ in RUNS]
-    means = np.array([rig[key]["best_r2"] for _, _, key in RUNS])
-    ci = np.array([rig[key]["ci95"] for _, _, key in RUNS])
-    null = [rig[key]["perm_null_95"] for _, _, key in RUNS]
+               for _, key in RUNS]
+    means = np.array([rig[f"unc_probe_{key}"]["best_r2"] for _, key in RUNS])
+    ci = np.array([rig[f"unc_probe_{key}"]["ci95"] for _, key in RUNS])
+    null = [rig[f"unc_probe_{key}"]["perm_null_95"] for _, key in RUNS]
     reference_label = "permutation reference (95th pct.)"
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(FULL_W, 2.65),
                                 gridspec_kw={"width_ratios": [2, 1]})
@@ -92,7 +92,7 @@ def fig7():
                              gridspec_kw={"height_ratios": [2, 1]})
     fig.subplots_adjust(left=.09, right=.99, top=.82, bottom=.18,
                         hspace=.28, wspace=.47)
-    for i, (label, key, _) in enumerate(RUNS):
+    for i, (label, key) in enumerate(RUNS):
         directory = Path(FEATURES) / f"unc_probe_{key}"
         rows = [json.loads(line) for line in (directory / "records.jsonl").read_text().splitlines()]
         acts = {r["id"]: np.load(directory / "phi" / (r["id"] + "_act.npy")).astype(np.float32)

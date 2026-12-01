@@ -1,73 +1,58 @@
 {
- "note": "XL runs (n=500-1000), round-4 analysis: scaler/PCA inside CV folds; GROUP-RESPECTING permutation null (between-group blocks for action_std, within-group for content). Generated from data/rigor_XL_rerun/*.txt by code/analyze_rigor.py. Supersedes data/superseded/rigor_summary_preXL.json.",
- "content_c": {
-  "all_models": {
-   "best_r2": "0.98-1.0",
-   "verdict": "recoverable, far above within-group null"
-  }
+ "note": "Spread readout of Table S1 as reported: frame-grouped R2 for Ridge, random forest, and histogram gradient boosting, the selected score, its 95% frame-bootstrap interval, and the 95th percentile of the between-frame permutations. Corruption-level R2 was 0.98-1.00 in all five runs. code/analysis/analyze_rigor.py recomputes one run.",
+ "unc_probe_n15_gr1_XL": {
+  "ridge": 0.058,
+  "rf": 0.141,
+  "histgb": 0.096,
+  "best_r2": 0.141,
+  "ci95": [
+   -0.009,
+   0.157
+  ],
+  "perm_null_95": 0.029
  },
- "action_std": {
-  "N1.5_frozen_gr1": {
-   "ridge": 0.058,
-   "rf": 0.141,
-   "histgb_ceiling": 0.096,
-   "best_r2": 0.141,
-   "ci95": [
-    -0.009,
-    0.157
-   ],
-   "perm_null_95": 0.029,
-   "verdict": "not above chance"
-  },
-  "N1.5_frozen_droid": {
-   "ridge": 0.19,
-   "rf": 0.201,
-   "histgb_ceiling": 0.182,
-   "best_r2": 0.201,
-   "ci95": [
-    0.067,
-    0.264
-   ],
-   "perm_null_95": -0.04,
-   "verdict": "weak (CI above null)"
-  },
-  "N1.7_tunable_droid": {
-   "ridge": 0.267,
-   "rf": 0.272,
-   "histgb_ceiling": 0.252,
-   "best_r2": 0.272,
-   "ci95": [
-    0.082,
-    0.286
-   ],
-   "perm_null_95": 0.079,
-   "verdict": "weak, marginal (CI above null)"
-  },
-  "MolmoAct2_LIBERO": {
-   "ridge": 0.117,
-   "rf": 0.044,
-   "histgb_ceiling": 0.038,
-   "best_r2": 0.117,
-   "ci95": [
-    -0.056,
-    0.184
-   ],
-   "perm_null_95": 0.019,
-   "verdict": "not above chance",
-   "note": "J=8 rerun 2026-07-28; the J=6 values (best_r2 0.093, CI [-0.044,0.137]) are superseded"
-  },
-  "pi0.5_DROID": {
-   "ridge": 0.419,
-   "rf": 0.378,
-   "histgb_ceiling": 0.362,
-   "best_r2": 0.419,
-   "ci95": [
-    0.27,
-    0.462
-   ],
-   "perm_null_95": -0.027,
-   "verdict": "weak, strongest (CI above null)"
-  }
+ "unc_probe_n15_droid_XL": {
+  "ridge": 0.19,
+  "rf": 0.201,
+  "histgb": 0.182,
+  "best_r2": 0.201,
+  "ci95": [
+   0.067,
+   0.264
+  ],
+  "perm_null_95": -0.04
  },
- "summary": "3/5 detectable under corrected null (pi0.5 robust, N1.5-droid, N1.7 marginal); N1.5-gr1 and MolmoAct2 at chance. Global-shuffle null had over-counted N1.5-gr1 as detectable."
+ "unc_probe_n17_XL": {
+  "ridge": 0.267,
+  "rf": 0.272,
+  "histgb": 0.252,
+  "best_r2": 0.272,
+  "ci95": [
+   0.082,
+   0.286
+  ],
+  "perm_null_95": 0.079
+ },
+ "unc_probe_molmoact_XL": {
+  "ridge": 0.117,
+  "rf": 0.044,
+  "histgb": 0.038,
+  "best_r2": 0.117,
+  "ci95": [
+   -0.056,
+   0.184
+  ],
+  "perm_null_95": 0.019
+ },
+ "unc_probe_pi0_XL": {
+  "ridge": 0.419,
+  "rf": 0.378,
+  "histgb": 0.362,
+  "best_r2": 0.419,
+  "ci95": [
+   0.27,
+   0.462
+  ],
+  "perm_null_95": -0.027
+ }
 }

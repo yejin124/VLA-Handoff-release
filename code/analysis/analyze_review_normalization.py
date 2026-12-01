@@ -1,6 +1,8 @@
 """Post hoc scaling and probe-selection checks using stored records only.
 
-Run: python code/analysis/analyze_review_normalization.py > data/results/review_normalization.json
+Folds follow the stable rule in folds.py, which is the assignment these checks were run with.
+
+Usage: python code/analysis/analyze_review_normalization.py
 """
 import json
 from pathlib import Path
@@ -10,9 +12,12 @@ from sklearn.decomposition import PCA
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import Ridge
 from sklearn.metrics import r2_score, roc_auc_score
-from sklearn.model_selection import GroupKFold, cross_val_predict
+from sklearn.model_selection import cross_val_predict
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+
+from folds import stable_folds
+from output import result_directory
 
 
 DATA = Path(__file__).resolve().parents[2] / "data"
@@ -82,7 +87,8 @@ def spread_scaling(name: str) -> dict:
     records = [json.loads(line) for line in (directory / "records.jsonl").read_text().splitlines()]
     records.sort(key=lambda r: (r.get("episode", 0), r["frame"], r["corrupt"]))
     n = len(records) // len(LEVELS)
-    assert all(records[i * 5 + k]["corrupt"] == LEVELS[k] for i in range(n) for k in range(5))
+    assert all(records[i * 5 + k]["corrupt"] == LEVELS[k] and records[i * 5 + k]["frame"] == records[i * 5]["frame"]
+               for i in range(n) for k in range(5))
     draws = np.stack([np.load(directory / "samples" / (r["id"] + ".npy")) for r in records])
     draws = draws.astype(np.float64).reshape(n, len(LEVELS), draws.shape[1], -1)
     sd = draws.std(axis=2)  # divisor J, as in Eq. (1)
@@ -114,15 +120,15 @@ def probes() -> dict:
 def nested_selection(features: np.ndarray, target: np.ndarray, groups: np.ndarray,
                      detection_labels: np.ndarray | None = None) -> dict:
     """Compare selecting Ridge/RF on the reported folds with selecting it inside each training fold."""
-    outer = GroupKFold(5)
-    predictions = {name: cross_val_predict(model, features, target, cv=outer, groups=groups)
+    outer = stable_folds(groups)
+    predictions = {name: cross_val_predict(model, features, target, cv=outer)
                    for name, model in probes().items()}
     reported = {name: float(r2_score(target, values)) for name, values in predictions.items()}
     best_reported = max(reported, key=reported.get)
     prediction, chosen = np.empty(len(target)), []
-    for train, test in outer.split(features, target, groups):
+    for train, test in outer.split():
         inner = {name: r2_score(target[train], cross_val_predict(model, features[train], target[train],
-                                                                 cv=GroupKFold(5), groups=groups[train]))
+                                                                 cv=stable_folds(groups[train])))
                  for name, model in probes().items()}
         chosen.append(max(inner, key=inner.get))
         prediction[test] = probes()[chosen[-1]].fit(features[train], target[train]).predict(features[test])
@@ -155,5 +161,8 @@ def analyze_run(run: str) -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps({"runs": {run: analyze_run(run) for run in RUNS},
-                      "seeded_subsets": {name: spread_scaling(name) for name in ("molmoact", "n17")}}, indent=2))
+    result = {"runs": {run: analyze_run(run) for run in RUNS},
+              "seeded_subsets": {name: spread_scaling(name) for name in ("molmoact", "n17")}}
+    path = result_directory() / "review_normalization.json"
+    path.write_text(json.dumps(result, indent=2) + "\n")
+    print("saved", path)
