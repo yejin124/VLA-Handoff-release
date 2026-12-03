@@ -37,6 +37,10 @@ These commands reproduce Table 2 and the Fig. S4 curves, refit the image-statist
 | `data/pixel_statistics/` | Grayscale statistics for the image baseline |
 | `data/results/` | Reference values behind the tables and figures |
 
-Feature extraction and simulator rollouts need the model weights and a GPU. Those scripts are outside this CPU artifact.
+Feature extraction and simulator rollouts need the model weights and a GPU. Those scripts are outside this CPU artifact. Section III and Supplementary Section S1 of the paper give the extraction settings.
+
+## License
+
+The code in `code/` is released under the [MIT License](LICENSE). The measurements in `data/` and the documentation are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The upstream checkpoints and datasets keep their own terms, which the [data provenance](docs/DATA_SOURCES.md) page links.
 
 [Reproduction guide](docs/REPRODUCING.md) · [Data provenance](docs/DATA_SOURCES.md) · [Citation](CITATION.cff)

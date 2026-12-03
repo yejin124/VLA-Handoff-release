@@ -33,4 +33,6 @@ Each directory in `data/seeded_samples/` holds `records.jsonl`, `samples/<id>.np
 
 Result files keep the field names of the analysis code. `content` or `content_c` means corruption level. `self_unc`, `selfunc`, and `action_std` mean sampling spread. `trigger_degraded` and `trigger_higherror` hold the detection scores for c ≥ 0.5 and for high drift. The `vinfo_nats` entry holds R² scores despite its name.
 
-The source datasets are [DROID by Khazatsky et al.](https://roboticsproceedings.org/rss20/p120.html) and [LIBERO by Liu et al.](https://github.com/Lifelong-Robot-Learning/LIBERO). Their dataset terms are documented upstream. Checkpoints are available from their publishers under the model-specific terms. Project-wide reuse terms remain unspecified.
+The source datasets are [DROID by Khazatsky et al.](https://roboticsproceedings.org/rss20/p120.html) and [LIBERO by Liu et al.](https://github.com/Lifelong-Robot-Learning/LIBERO). Their dataset terms are documented upstream. Checkpoints are available from their publishers under the model-specific terms.
+
+The records in `data/` are measurements made in this study. They are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the analysis code is released under the [MIT License](../LICENSE).

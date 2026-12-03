@@ -1,5 +1,5 @@
 {
- "note": "Spread readout of Table S1 as reported: frame-grouped R2 for Ridge, random forest, and histogram gradient boosting, the selected score, its 95% frame-bootstrap interval, and the 95th percentile of the between-frame permutations. Corruption-level R2 was 0.98-1.00 in all five runs. code/analysis/analyze_rigor.py recomputes one run.",
+ "note": "Spread readout of Table S1 as reported: frame-grouped R2 for Ridge, random forest, and histogram gradient boosting, the selected score, its 95% frame-bootstrap interval, and the 95th percentile of the between-frame permutations. Corruption-level R2 was 0.98-1.00 in all five runs, and the 95th percentiles of its within-frame permutations ranged from -0.08 to 0.00. code/analysis/analyze_rigor.py recomputes one run.",
  "unc_probe_n15_gr1_XL": {
   "ridge": 0.058,
   "rf": 0.141,

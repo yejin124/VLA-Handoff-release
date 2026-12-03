@@ -5,8 +5,10 @@ boosting on a PCA-30 front end fitted inside each training fold. The selected
 probe is the better of Ridge and the random forest; the boosting score is
 reported beside it. For spread, the selected probe also gets a 95%
 frame-bootstrap interval (100 resamples) and a permutation reference (100
-permutations). The bootstrap and the permutations are descriptive references
-for the tested probe families.
+permutations). For corruption level, the reported permutation percentiles
+(30 permutations) come from the top-scoring of all three probes, which is the
+boosting probe in three runs, so the script permutes that probe. The bootstrap
+and the permutations are descriptive references for the tested probe families.
 
 All folds are the stored assignment of the reported table (see folds.py),
 including those of the bootstrap resamples.
@@ -109,9 +111,11 @@ for target, y in (("corruption", cc), ("spread", astd)):
               f"between-frame permutations: mean {mean:+.3f}, 95th percentile {p95:+.3f}")
         print(f"  -> lower bound {'exceeds' if lo > p95 else 'falls short of'} the reference", flush=True)
     else:
-        mean, p95 = perm_null(PROBES[best], y, P=30, scheme="within")
+        top = max(scores, key=scores.get)       # the reported table permuted the top-scoring of all three
+        mean, p95 = perm_null(PROBES[top], y, P=30, scheme="within")
+        row.update(perm_null_probe=top)
         print(f"  -> best={best} R2={scores[best]:+.3f}  "
-              f"within-frame permutations: mean {mean:+.3f}, 95th percentile {p95:+.3f}", flush=True)
+              f"within-frame permutations of {top}: mean {mean:+.3f}, 95th percentile {p95:+.3f}", flush=True)
     row.update(perm_null_mean=round(mean, 3), perm_null_95=round(p95, 3))
     out[target] = row
 path = result_directory() / f"rigor_{D.name}.json"

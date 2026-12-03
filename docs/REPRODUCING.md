@@ -34,7 +34,7 @@ The scripts therefore take their folds from `code/analysis/folds.py`. Running th
 - Tables 1, 3, and S1 and the PCA-width check use the stored assignment in each run's `frame_folds.json`. It is the assignment `GroupKFold` gives under NumPy 1.26.4 on an x86 CPU with AVX-512, and it reproduces the reported tables. The file also stores the folds of the 100 bootstrap resamples behind the Table S1 intervals.
 - The nested probe selection, the matched probe settings, the clean-reference distance, and the image baseline use `stable_folds`, which keeps tied frames in sorted order. It equals `GroupKFold` under NumPy 2.3.3 on x86 CPUs with AVX2, where these checks were run.
 
-Calling `GroupKFold` directly in the pinned environment moves 20 to 24 frames per run to a different fold. The selected spread R² then changes by up to 0.03 (N1.5-DROID 0.20 to 0.23, π₀.₅ 0.42 to 0.41). This is the difference between the two analysis machines described in Section VIII.
+Calling `GroupKFold` directly in the pinned environment moves 20 to 24 frames per run to a different fold. The selected spread R² then changes by up to 0.03 (N1.5-DROID 0.20 to 0.23, π₀.₅ 0.42 to 0.41), the estimator true-positive rates by up to 0.10, and the high-drift estimator AUROC by up to 0.007. These are the second-machine differences that Section VIII and Supplementary Section S1 of the paper report with their source unresolved. The fold order accounts for them.
 
 ## Agreement with the reported values
 
@@ -46,9 +46,11 @@ Probe refits depend slightly on the linear-algebra build through the PCA and for
 | --- | --- |
 | Tables 1 and 3, `vinfo_trigger_*.json` | 0.002 in R² and AUROC. Every table entry is unchanged at the printed precision. One true-positive rate differs: the MolmoAct2 high-drift estimator gives 0.275 against 0.26 |
 | PCA width, `pca_sensitivity.json` | 0.0001 |
-| Table S1, `rigor_*.json` | 0.004 in R² and 0.001 in the interval bounds of the spread rows. Their permutation percentiles are unchanged. For corruption level, the permutation percentiles of the selected Ridge or forest probes range from −0.03 to 0.00 |
+| Table S1, `rigor_*.json` | 0.004 in R² and 0.001 in the interval bounds of the spread rows. Their permutation percentiles are unchanged. The corruption-level permutation percentiles range from −0.086 to −0.003 against the reported −0.08 to 0.00 |
 | Episode-held-out reference, `episode_cv_null.json` | 0.0001 |
 | Nested selection and scaling, `review_normalization.json` | 0.001 |
+
+Two printed values change. The estimator detection range in Section IV-C starts at 28% instead of 26%, from the MolmoAct2 rate above. The corruption-level permutation range in Table S1 starts at −0.09 instead of −0.08, because the N1.7 percentile is −0.086 where the original run gave −0.083. The Table S1 script takes that percentile from the top-scoring of the three probes, as the reported row did. That probe is the boosting probe for N1.5-gr1, N1.7, and MolmoAct2.
 
 ## Retained summaries and limits
 
